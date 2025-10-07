@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Endereços</title>
+</head>
+<body>
+    <h1>Lista de Endereços</h1>
+    <a href="/endereco/novo">Adicionar Novo Endereço</a>
+      
+  
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Rua</th>
+                <th>Cidade</th>
+                <th>Estado</th>
+                <th>CEP</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% enderecos.forEach(endereco => { %>
+                <tr>
+                    <td><%= endereco.id %></td>
+                    <td><%= endereco.rua %>, <%= endereco.numero %></td>
+                    <td><%= endereco.cidade %></td>
+                    <td><%= endereco.estado %></td>
+                    <td><%= endereco.cep %></td>
+                    <td>
+                        <a href="/endereco/editar/<%= endereco.id %>">Editar</a>
+                        <form action="/endereco/deletar/<%= endereco.id %>" method="POST" style="display:inline;">
+                            <button type="submit">Deletar</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+      
+
+    <a href="/endereco">Ver Endereços</a>
+</body>
+</html>
